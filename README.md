@@ -9,7 +9,7 @@ Learn Lean 4 by fixing small broken exercises, one at a time. It is modeled on
 > reference solutions are compiled and checked by Lean 4, and the `nng` course
 > is adapted from the
 > [Natural Number Game](https://adam.math.hhu.de/#/g/leanprover-community/NNG4)
-> (see `courses/nng/NOTICE`), but the surrounding prose, pacing, and
+> (see [`courses/nng/NOTICE`](courses/nng/NOTICE)), but the surrounding prose, pacing, and
 > explanations are rough around the edges.
 >
 > If you are learning Lean 4, please try the human-written resources below
@@ -218,10 +218,12 @@ the `dir/name` shown by `list` or by the ambiguity error, such as
 
 ## Curriculum format
 
+Use the [course validator](scripts/validate-courses.py) for curriculum changes and the [guide validator](scripts/validate-guides.py) for learner-facing material.
+
 For course authors and frontend integrations, see the
 [curriculum export and validation guide](docs/curriculum-format.md).
 
 ## License
 
 MIT. The `nng` course is adapted from the Natural Number Game and is used under
-the Apache-2.0 license; see `courses/nng/LICENSE` and `courses/nng/NOTICE`.
+the Apache-2.0 license; see [`courses/nng/LICENSE`](courses/nng/LICENSE) and `courses/nng/NOTICE`.
