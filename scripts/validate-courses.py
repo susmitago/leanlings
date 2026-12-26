@@ -17,7 +17,7 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--course', choices=['intro', 'nng', 'algebra', 'analysis'])
 args = parser.parse_args()
 export = subprocess.run(['lake', 'env', 'lean', '--run', 'scripts/Export.lean'],
-                        cwd=ROOT, text=True, capture_output=True, timeout=60)
+                        cwd=ROOT, encoding='utf-8', capture_output=True, timeout=60)
 if export.returncode:
     raise SystemExit(f'Course export failed:\n{export.stdout}{export.stderr}')
 manifest = json.loads(export.stdout)
@@ -47,13 +47,13 @@ def validate(entry):
     with tempfile.TemporaryDirectory(prefix='leanlings-validate-') as tmp:
         def check(source):
             path = Path(tmp) / 'Check.lean'
-            path.write_text(source + suffix)
+            path.write_text(source + suffix, encoding='utf-8')
             result = subprocess.run(['lake', 'env', 'lean', str(path)], cwd=ROOT,
-                                    capture_output=True, text=True, timeout=60)
+                                    capture_output=True, encoding='utf-8', timeout=60)
             passed = result.returncode == 0 and not incomplete(result.stdout + result.stderr)
             if passed and expected is not None:
                 result = subprocess.run(['lake', 'env', 'lean', '--run', str(path)], cwd=ROOT,
-                                        capture_output=True, text=True, timeout=60)
+                                        capture_output=True, encoding='utf-8', timeout=60)
                 passed = result.returncode == 0 and result.stdout.replace('\r\n', '\n') == expected
             return passed, result.stdout + result.stderr
 

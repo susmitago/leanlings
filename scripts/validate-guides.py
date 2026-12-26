@@ -14,16 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 examples = [(path, index + 1, code)
             for path in sorted((ROOT / 'courses').rglob('*.md'))
             for index, code in enumerate(re.findall(r'^```lean\n(.*?)^```\s*$',
-                                                     path.read_text(), re.M | re.S))]
+                                                     path.read_text(encoding='utf-8'), re.M | re.S))]
 
 
 def validate(entry):
     path, index, source = entry
     with tempfile.TemporaryDirectory(prefix='leanlings-guide-') as tmp:
         example = Path(tmp) / 'Example.lean'
-        example.write_text(source)
+        example.write_text(source, encoding='utf-8')
         result = subprocess.run(['lake', 'env', 'lean', str(example)], cwd=ROOT,
-                                capture_output=True, text=True, timeout=60)
+                                capture_output=True, encoding='utf-8', timeout=60)
         output = result.stdout + result.stderr
         if result.returncode or 'declaration uses `sorry`' in output:
             return f'{path.relative_to(ROOT)} example {index}:\n{output}'
